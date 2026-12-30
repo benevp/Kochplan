@@ -515,5 +515,101 @@ export default [
 25,
 "60 g Tortillachips;130 g schwarze Bohnen;100 g Tomaten;0.5 Stk Avocado;30 g Streukäse (vegan)",
 "Belegen und kurz überbacken."
+],
+[
+"Palak Tofu",
+30,
+"180 g Tofu (mit Calcium);200 g Blattspinat;100 ml Hafersahne;1 TL Garam Masala;70 g Vollkornreis",
+"Spinat würzen, Tofu darin ziehen lassen."
+],
+[
+"Rajma Bohnencurry",
+35,
+"150 g Kidneybohnen;200 g gehackte Tomaten;1 TL Garam Masala;70 g Basmatireis",
+"Einkochen, mit Reis servieren."
+],
+[
+"Gemüse-Korma",
+35,
+"150 g Blumenkohl;100 g Erbsen;1 Stk Karotte;100 ml Hafersahne;100 g Kichererbsen;70 g Basmatireis",
+"Mild würzen und köcheln."
+],
+[
+"Masala-Dosa-Pfannkuchen",
+40,
+"80 g Kichererbsenmehl;200 g Kartoffeln;80 g Sojajoghurt;1 TL Kurkuma",
+"Dünn ausbacken, mit Kartoffeln füllen."
+],
+[
+"Koshari",
+45,
+"50 g braune Linsen;50 g Vollkornreis;40 g Vollkornnudeln;100 g Kichererbsen;150 g passierte Tomaten",
+"Getrennt garen, schichten."
+],
+[
+"Ful Medames mit Pita",
+20,
+"200 g Kidneybohnen;100 g Tomaten;1 EL Olivenöl;0.5 Stk Zitrone;1 Stk Vollkornpita",
+"Bohnen warm zerdrücken und würzen."
+],
+[
+"Chunks-Shawarma",
+25,
+"100 g vegane Hühnchenchunks;1 Stk Vollkornpita;100 g Gurke;100 g Tomaten;1 EL Tahin",
+"Chunks würzig braten, Pita füllen."
+],
+[
+"Maqluba mit Aubergine",
+60,
+"70 g Vollkornreis;150 g Aubergine;150 g Blumenkohl;130 g Kichererbsen",
+"Schichten, garen, stürzen."
+],
+[
+"Massaman-Curry",
+35,
+"150 g Tofu (mit Calcium);200 g Kartoffeln;100 ml Kokosmilch;1 EL Erdnussmus;2 TL Currypaste",
+"Mild köcheln."
+],
+[
+"Gado Gado",
+30,
+"150 g Tempeh;150 g Kartoffeln;100 g Gurke;100 g Rotkohl;2 EL Erdnussmus",
+"Mit Erdnusssoße anrichten."
+],
+[
+"Banh Mi mit Tofu",
+25,
+"100 g Baguette;150 g Tofu (mit Calcium);1 Stk Karotte;100 g Gurke;1 EL Sojasauce",
+"Tofu braten, Baguette belegen."
+],
+[
+"Basilikum-Sojahack mit Reis",
+20,
+"40 g Sojagranulat;1 Stk Paprika;2 EL Sojasauce;70 g Vollkornreis",
+"Granulat quellen lassen, mit Basilikum scharf braten."
+],
+[
+"Tamales mit Bohnenfüllung",
+75,
+"70 g Maismehl;130 g schwarze Bohnen;100 g passierte Tomaten;30 g Streukäse (vegan)",
+"Teig füllen und dämpfen."
+],
+[
+"Chilaquiles",
+25,
+"60 g Tortillachips;200 g passierte Tomaten;130 g schwarze Bohnen;0.5 Stk Avocado",
+"Chips in Salsa schwenken."
+],
+[
+"Süßkartoffel-Tacos",
+35,
+"3 Stk Maistortillas;200 g Süßkartoffel;130 g schwarze Bohnen;80 g Sojajoghurt",
+"Süßkartoffel rösten, füllen."
+],
+[
+"Arroz Rojo mit Sojahack",
+35,
+"70 g Vollkornreis;40 g Sojagranulat;150 g gehackte Tomaten;60 g Mais",
+"Alles in einer Pfanne garen."
 ]
 ];

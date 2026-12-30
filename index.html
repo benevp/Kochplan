@@ -1,0 +1,77 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kochplan</title><link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6ee;--fg:#1f2a1c;--a:#6d1f4a;--l:#cbd5bd;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#161c14;--fg:#e8eee0;--a:#f09ac6;--l:#3a4633;color-scheme:dark}}
+body{margin:0 auto;max-width:36rem;padding:1rem;background:var(--bg);color:var(--fg);font:1rem/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+h1,h2{color:var(--a);line-height:1.1}h1{font-size:2.4rem}
+details{border-bottom:1px solid var(--l);padding:.6rem 0}
+summary{cursor:pointer;min-height:2.75rem}summary b{display:block}
+.heute{border-left:.4rem solid var(--a);padding-left:.6rem}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--l);border-radius:.4rem;padding:.6rem;margin:.2rem 0;max-width:100%}
+select,textarea,input[type=text],input[type=password]{width:100%;box-sizing:border-box}
+.an{background:var(--a);color:var(--bg)}
+</style></head><body>
+<h1>Kochplan</h1>
+<label>Portionen <input id="p" type="number" min="1" max="8"></label>
+<main id="m"></main>
+<details><summary><b>Ausgewogen bleiben</b></summary>
+<ul><li>Vitamin B12 immer als Präparat nehmen.</li><li>Jodsalz verwenden; Vitamin D (v. a. im Winter) und Algenöl (DHA/EPA) prüfen.</li>
+<li>Calcium: angereicherte Pflanzendrinks, Calcium-Tofu, Grünkohl.</li><li>Eisen und Zink: Hülsenfrüchte, Vollkorn, Kerne, dazu Vitamin-C-reiches Gemüse.</li>
+<li>Auch im Blick behalten: Protein, Vitamin B2, Vitamin A, Selen.</li><li>Blutwerte ab und zu ärztlich prüfen lassen.</li></ul></details>
+<details><summary><b>Synchronisierung</b></summary>
+<p id="status">Ohne Token bleiben Änderungen nur auf diesem Gerät.</p>
+<input id="tok" type="password" placeholder="GitHub-Token"></details>
+<script type="module">
+import R from './rezepte.js';
+import {heute,plus,gericht,einkauf} from './plan.js';
+const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let s={t:0,portionen:2,swap:{},edit:{},done:{}};
+try{s=JSON.parse(localStorage.k)||s}catch{}
+const api=`https://api.github.com/repos/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}/contents/state.json`;
+const tok=()=>{try{return localStorage.tok}catch{return ''}};
+const gh=(o={})=>fetch(api,{cache:'no-store',...o,headers:{Authorization:'Bearer '+tok()}});
+const dec=c=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\n/g,'')),x=>x.charCodeAt(0))));
+let kette=Promise.resolve();
+function save(){
+  s.t=Date.now(); try{localStorage.k=JSON.stringify(s)}catch{} render();
+  if(!tok())return;
+  kette=kette.then(async()=>{
+    const alt=await (await gh()).json();
+    const content=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(s))));
+    const r=await gh({method:'PUT',body:JSON.stringify({message:'Plan aktualisiert',content,sha:alt.sha})});
+    $('status').textContent=r.ok?'Gespeichert.':'Speichern fehlgeschlagen ('+r.status+'). Token prüfen.';
+  }).catch(()=>$('status').textContent='Offline: nicht synchronisiert.');
+}
+async function laden(){
+  if(!tok())return;
+  try{const r=await gh();if(!r.ok)throw 0;const x=dec((await r.json()).content);
+    if(x.t>s.t){s=x;render()}$('status').textContent='Verbunden.'}
+  catch{$('status').textContent='Laden fehlgeschlagen. Token prüfen.'}
+}
+function render(){
+  const h=heute(), mo=plus(h,-((new Date(h).getUTCDay()+6)%7));
+  const offen=new Set([...document.querySelectorAll('[data-d][open]')].map(e=>e.dataset.d));
+  $('p').value=s.portionen;
+  $('m').innerHTML=[...Array(21)].map((_,k)=>{
+    const d=plus(mo,k),g=gericht(d,s),done=s.done[d];
+    const tag=new Date(d).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
+    return (k%7?'':`<h2>${['Diese Woche','Nächste Woche','Übernächste Woche'][k/7]}</h2>`)+
+    `<details data-d="${d}" class="${d==h?'heute':''}" ${offen.has(d)?'open':''}><summary>${tag}, ${g.min} Min. ${done===true?'✅':done===false?'❌':''}<b>${esc(g.n)}</b></summary>
+    <ul>${einkauf(g,s.portionen).map(z=>`<li>${esc(z)}</li>`).join('')}</ul><p>${g.text}</p>
+    <button data-a="1" class="${done===true?'an':''}">Gekocht</button> <button data-a="0" class="${done===false?'an':''}">Nicht gekocht</button>
+    <select aria-label="Gericht tauschen">${R.map((r,i)=>`<option value="${i}" ${i==g.i?'selected':''}>${r[0]}</option>`).join('')}</select>
+    <details><summary>Abändern (Mengen pro Portion)</summary><input type="text" value="${esc(g.n)}"><textarea rows="7">${esc(g.z)}</textarea>
+    <button data-a="e">Änderung speichern</button> <button data-a="r">Original</button></details></details>`}).join('');
+}
+$('m').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const box=e.target.closest('[data-d]'),d=box.dataset.d;
+  if(a=='e')s.edit[d]={n:box.querySelector('input').value,z:box.querySelector('textarea').value};
+  else if(a=='r')delete s.edit[d]; else s.done[d]=a=='1';
+  save()};
+$('m').onchange=e=>{if(e.target.tagName!='SELECT')return;const d=e.target.closest('[data-d]').dataset.d;s.swap[d]=+e.target.value;delete s.edit[d];save()};
+$('p').onchange=e=>{s.portionen=+e.target.value||2;save()};
+$('tok').onchange=async e=>{try{localStorage.tok=e.target.value.trim()}catch{}e.target.value='';await laden()};
+render();laden();
+</script></body></html>

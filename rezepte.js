@@ -21,8 +21,8 @@ export default [
 [
 "Schwarze-Bohnen-Tacos",
 25,
-"130 g schwarze Bohnen;3 Stk Maistortillas;0.5 Stk Avocado;100 g Tomaten;80 g Rotkohl;0.5 Stk Limette",
-"Bohnen würzig anbraten und leicht zerdrücken. Tortillas mit Gemüse, Avocado und Limette füllen."
+"130 g schwarze Bohnen;3 Stk Maistortillas;0.5 Stk Avocado;100 g Tomaten;80 g Rotkohl;0.5 Stk Limette;30 g Streukäse (vegan)",
+"Bohnen würzig anbraten und leicht zerdrücken. Tortillas mit Gemüse, Avocado und Limette füllen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Kürbis-Linsen-Suppe",
@@ -33,8 +33,8 @@ export default [
 [
 "Pasta mit Linsenbolognese",
 35,
-"60 g braune Linsen;90 g Vollkornspaghetti;200 g passierte Tomaten;1 Stk Karotte;0.5 Stk Zwiebel;1 EL Hefeflocken;50 ml Hafersahne;50 ml Rotwein (vegan)",
-"Gemüse fein würfeln, anbraten, Linsen und Tomaten 25 Min. köcheln. Mit Hafersahne verfeinern. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen."
+"60 g braune Linsen;90 g Vollkornspaghetti;200 g passierte Tomaten;1 Stk Karotte;0.5 Stk Zwiebel;1 EL Hefeflocken;50 ml Hafersahne;50 ml Rotwein (vegan);30 g Streukäse (vegan)",
+"Gemüse fein würfeln, anbraten, Linsen und Tomaten 25 Min. köcheln. Mit Hafersahne verfeinern. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Erdnuss-Nudeln mit Edamame",
@@ -81,8 +81,8 @@ export default [
 [
 "Chili sin Carne",
 35,
-"40 g Sojagranulat;130 g Kidneybohnen;60 g Mais;200 g gehackte Tomaten;1 Stk Paprika;60 g Vollkornreis;50 ml Rotwein (vegan)",
-"Granulat in Brühe quellen lassen, anbraten, alles 20 Min. köcheln. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen."
+"40 g Sojagranulat;130 g Kidneybohnen;60 g Mais;200 g gehackte Tomaten;1 Stk Paprika;60 g Vollkornreis;50 ml Rotwein (vegan);30 g Streukäse (vegan)",
+"Granulat in Brühe quellen lassen, anbraten, alles 20 Min. köcheln. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Vegane Schnitzel mit Kartoffel-Gurken-Salat",
@@ -99,20 +99,20 @@ export default [
 [
 "Sojabolognese",
 30,
-"40 g Sojagranulat;90 g Vollkornspaghetti;200 g passierte Tomaten;1 Stk Karotte;0.5 Stk Zwiebel;1 EL Hefeflocken;50 ml Hafersahne;50 ml Rotwein (vegan)",
-"Granulat in Brühe quellen lassen, ausdrücken, scharf anbraten, mit Gemüse und Tomaten 15 Min. köcheln. Mit Hafersahne verfeinern. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen."
+"40 g Sojagranulat;90 g Vollkornspaghetti;200 g passierte Tomaten;1 Stk Karotte;0.5 Stk Zwiebel;1 EL Hefeflocken;50 ml Hafersahne;50 ml Rotwein (vegan);30 g Streukäse (vegan)",
+"Granulat in Brühe quellen lassen, ausdrücken, scharf anbraten, mit Gemüse und Tomaten 15 Min. köcheln. Mit Hafersahne verfeinern. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Tempeh-Wraps mit Krautsalat",
 25,
-"100 g Tempeh;2 Stk Vollkornwraps;100 g Rotkohl;1 Stk Karotte;60 g Sojajoghurt (mit Calcium);1 EL Sojasauce",
-"Tempeh in Sojasauce marinieren und braten, mit Gemüse und Joghurt einrollen."
+"100 g Tempeh;2 Stk Vollkornwraps;100 g Rotkohl;1 Stk Karotte;60 g Sojajoghurt (mit Calcium);1 EL Sojasauce;30 g Scheibenkäse (vegan)",
+"Tempeh in Sojasauce marinieren und braten, mit Gemüse und Joghurt einrollen. Mit veganem Scheibenkäse belegen."
 ],
 [
 "Tofu-Rührpfanne mit Gemüse",
 20,
-"180 g Tofu (mit Calcium);150 g Champignons;1 Stk Paprika;50 g Blattspinat;100 g Vollkornbrot;1 Prise Kurkuma;50 ml Hafersahne",
-"Tofu zerbröseln, mit Kurkuma und Gemüse braten, Brot dazu. Mit Hafersahne verfeinern."
+"180 g Tofu (mit Calcium);150 g Champignons;1 Stk Paprika;50 g Blattspinat;100 g Vollkornbrot;1 Prise Kurkuma;50 ml Hafersahne;30 g Scheibenkäse (vegan)",
+"Tofu zerbröseln, mit Kurkuma und Gemüse braten, Brot dazu. Mit Hafersahne verfeinern. Mit veganem Scheibenkäse belegen."
 ],
 [
 "Hirse-Bowl mit Kichererbsen und Tahin",
@@ -147,8 +147,8 @@ export default [
 [
 "Gefüllte Paprika",
 45,
-"2 Stk Paprika;40 g Sojagranulat;50 g Vollkornreis;150 g passierte Tomaten;50 ml Hafersahne;50 ml Rotwein (vegan)",
-"Paprika mit Granulat und Reis füllen, in Soße 30 Min. bei 200 °C backen. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen."
+"2 Stk Paprika;40 g Sojagranulat;50 g Vollkornreis;150 g passierte Tomaten;50 ml Hafersahne;50 ml Rotwein (vegan);30 g Streukäse (vegan)",
+"Paprika mit Granulat und Reis füllen, in Soße 30 Min. bei 200 °C backen. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Gnocchi-Gemüsepfanne",
@@ -165,8 +165,8 @@ export default [
 [
 "Linsen-Shepherd's-Pie",
 50,
-"60 g braune Linsen;250 g Kartoffeln;1 Stk Karotte;100 g Erbsen;50 ml Hafersahne;50 ml Rotwein (vegan)",
-"Linsenragout kochen, Püree darüber, 20 Min. überbacken. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen."
+"60 g braune Linsen;250 g Kartoffeln;1 Stk Karotte;100 g Erbsen;50 ml Hafersahne;50 ml Rotwein (vegan);30 g Streukäse (vegan)",
+"Linsenragout kochen, Püree darüber, 20 Min. überbacken. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Bunte Gemüse-Frikassee",
@@ -189,8 +189,8 @@ export default [
 [
 "Minestrone mit weißen Bohnen",
 35,
-"60 g Vollkornnudeln;130 g weiße Bohnen;150 g gehackte Tomaten;1 Stk Karotte;150 g Zucchini;50 ml Hafersahne",
-"Gemüse in Brühe kochen, Nudeln und Bohnen zum Schluss. Mit Hafersahne verfeinern."
+"60 g Vollkornnudeln;130 g weiße Bohnen;150 g gehackte Tomaten;1 Stk Karotte;150 g Zucchini;50 ml Hafersahne;30 g Streukäse (vegan)",
+"Gemüse in Brühe kochen, Nudeln und Bohnen zum Schluss. Mit Hafersahne verfeinern. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Spinat-Gnocchi in Sahnesoße",
@@ -213,14 +213,14 @@ export default [
 [
 "Burrito-Bowl",
 30,
-"70 g Vollkornreis;130 g schwarze Bohnen;60 g Mais;100 g Tomaten;0.5 Stk Avocado",
-"Reis kochen, alles anrichten."
+"70 g Vollkornreis;130 g schwarze Bohnen;60 g Mais;100 g Tomaten;0.5 Stk Avocado;30 g Streukäse (vegan)",
+"Reis kochen, alles anrichten. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Kürbis-Pasta",
 30,
-"90 g Vollkornnudeln;200 g Hokkaido;100 ml Hafersahne;1 EL Kürbiskerne;100 g weiße Bohnen",
-"Kürbis weich garen, mit Sahne pürieren."
+"90 g Vollkornnudeln;200 g Hokkaido;100 ml Hafersahne;1 EL Kürbiskerne;100 g weiße Bohnen;30 g Streukäse (vegan)",
+"Kürbis weich garen, mit Sahne pürieren. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Tofu-Gyros mit Zaziki",
@@ -243,8 +243,8 @@ export default [
 [
 "Lauch-Kartoffel-Gratin",
 50,
-"250 g Kartoffeln;150 g Lauch;100 ml Hafersahne;100 g Räuchertofu;1 EL Hefeflocken",
-"Schichten, 35 Min. bei 200 °C backen."
+"250 g Kartoffeln;150 g Lauch;100 ml Hafersahne;100 g Räuchertofu;1 EL Hefeflocken;30 g Streukäse (vegan)",
+"Schichten, 35 Min. bei 200 °C backen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Gemüse-Ramen mit Tofu",
@@ -273,8 +273,8 @@ export default [
 [
 "Ofenkartoffel mit Bohnen",
 50,
-"300 g Kartoffeln;130 g Kidneybohnen;80 g Sojajoghurt;60 g Mais",
-"Kartoffel backen, füllen."
+"300 g Kartoffeln;130 g Kidneybohnen;80 g Sojajoghurt;60 g Mais;30 g Scheibenkäse (vegan)",
+"Kartoffel backen, füllen. Mit veganem Scheibenkäse belegen."
 ],
 [
 "Schnitzel mit Rahmpilzen",
@@ -309,8 +309,8 @@ export default [
 [
 "Pizza mit Räuchertofu",
 30,
-"1 Stk Pizzateig;100 g passierte Tomaten;100 g Räuchertofu;100 g Champignons;50 g Blattspinat",
-"Belegen, bei 230 °C backen."
+"1 Stk Pizzateig;100 g passierte Tomaten;100 g Räuchertofu;100 g Champignons;50 g Blattspinat;30 g Streukäse (vegan)",
+"Belegen, bei 230 °C backen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Kichererbsen-Spinat-Curry",
@@ -321,8 +321,8 @@ export default [
 [
 "Lasagne mit Sojabolognese",
 60,
-"80 g Lasagneplatten;40 g Sojagranulat;200 g passierte Tomaten;100 ml Hafersahne;1 EL Hefeflocken;50 ml Rotwein (vegan)",
-"Schichten, 35 Min. backen. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen."
+"80 g Lasagneplatten;40 g Sojagranulat;200 g passierte Tomaten;100 ml Hafersahne;1 EL Hefeflocken;50 ml Rotwein (vegan);30 g Streukäse (vegan)",
+"Schichten, 35 Min. backen. Nach dem Anbraten mit Rotwein ablöschen und kurz einkochen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Sommerrollen mit Tofu",
@@ -339,8 +339,8 @@ export default [
 [
 "Chunks-Wraps",
 20,
-"100 g vegane Hühnchenchunks;2 Stk Vollkornwraps;80 g Feldsalat;100 g Tomaten;60 g Sojajoghurt",
-"Chunks braten, einrollen."
+"100 g vegane Hühnchenchunks;2 Stk Vollkornwraps;80 g Feldsalat;100 g Tomaten;60 g Sojajoghurt;30 g Scheibenkäse (vegan)",
+"Chunks braten, einrollen. Mit veganem Scheibenkäse belegen."
 ],
 [
 "Bohnen-Gulasch",
@@ -351,8 +351,8 @@ export default [
 [
 "Pesto-Pasta mit Bohnen",
 20,
-"90 g Vollkornnudeln;30 g Basilikumpesto (vegan);130 g weiße Bohnen;100 g Tomaten;50 ml Hafersahne",
-"Mischen. Mit Hafersahne verfeinern."
+"90 g Vollkornnudeln;30 g Basilikumpesto (vegan);130 g weiße Bohnen;100 g Tomaten;50 ml Hafersahne;30 g Streukäse (vegan)",
+"Mischen. Mit Hafersahne verfeinern. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Wirsing-Sahne-Eintopf",
@@ -381,8 +381,8 @@ export default [
 [
 "Gemüse-Quiche",
 60,
-"80 g Blätterteig (vegan);100 g Tofu (mit Calcium);80 ml Hafersahne;150 g Lauch",
-"Füllung pürieren, 35 Min. backen."
+"80 g Blätterteig (vegan);100 g Tofu (mit Calcium);80 ml Hafersahne;150 g Lauch;30 g Streukäse (vegan)",
+"Füllung pürieren, 35 Min. backen. Mit veganem Streukäse bestreuen oder überbacken."
 ],
 [
 "Orientalischer Reistopf",
@@ -411,13 +411,13 @@ export default [
 [
 "Herzhafte Pfannkuchen",
 30,
-"80 g Kichererbsenmehl;150 g Champignons;100 g Blattspinat;50 ml Hafersahne",
-"Teig mit Wasser rühren, ausbacken, füllen."
+"80 g Kichererbsenmehl;150 g Champignons;100 g Blattspinat;50 ml Hafersahne;30 g Scheibenkäse (vegan)",
+"Teig mit Wasser rühren, ausbacken, füllen. Mit veganem Scheibenkäse belegen."
 ],
 [
 "Mediterrane Ofenbohnen",
 30,
-"130 g weiße Bohnen;150 g Zucchini;200 g gehackte Tomaten;100 g Vollkornbrot;50 ml Hafersahne",
-"20 Min. bei 200 °C backen. Mit Hafersahne verfeinern."
+"130 g weiße Bohnen;150 g Zucchini;200 g gehackte Tomaten;100 g Vollkornbrot;50 ml Hafersahne;30 g Streukäse (vegan)",
+"20 Min. bei 200 °C backen. Mit Hafersahne verfeinern. Mit veganem Streukäse bestreuen oder überbacken."
 ]
 ];

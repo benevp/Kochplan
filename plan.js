@@ -14,7 +14,7 @@ export function gericht(iso,s){
   return {i,min,text:w(text),n:e?.n||w(n),z:e?.z||w(z+';'+BASIS).split(';').join('\n')};
 }
 // [Name, Packungsgröße, Gebinde]
-const P=[[/Kokosmilch/,400,'Dose'],[/gehackte Tomaten/,400,'Dose'],[/passierte/,500,'Packung'],[/Kichererbsen|bohnen|weiße Bohnen/i,240,'Dose'],[/^Mais$/,140,'Dose'],[/Tofu|Tempeh|Hafersahne|spinat|Hummus/i,200,'Packung'],[/chunks/,180,'Packung'],[/Champignons/,250,'Packung'],[/Feldsalat/,150,'Packung'],[/Edamame|Erbsen$/,300,'Packung'],[/Gnocchi/,400,'Packung']];
+const P=[[/käse/,150,'Packung'],[/Kokosmilch/,400,'Dose'],[/gehackte Tomaten/,400,'Dose'],[/passierte/,500,'Packung'],[/Kichererbsen|bohnen|weiße Bohnen/i,240,'Dose'],[/^Mais$/,140,'Dose'],[/Tofu|Tempeh|Hafersahne|spinat|Hummus/i,200,'Packung'],[/chunks/,180,'Packung'],[/Champignons/,250,'Packung'],[/Feldsalat/,150,'Packung'],[/Edamame|Erbsen$/,300,'Packung'],[/Gnocchi/,400,'Packung']];
 const ST=[[/Schnitzel/,2],[/wraps/i,4],[/tortillas/i,6]];
 const de=x=>String(+x.toFixed(1)).replace('.',',');
 export const einkauf=(g,p=2)=>g.z.split('\n').filter(Boolean).map(l=>{

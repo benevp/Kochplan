@@ -13,5 +13,11 @@ export default [
 ["Pilz-Gersten-Risotto",40,"80 g Perlgraupen;200 g Champignons;100 g weiße Bohnen;0.5 Stk Zwiebel;2 EL Hefeflocken;1 EL Walnüsse","Pilze und Zwiebel anbraten, Graupen mit Brühe 30 Min. garen, Rest unterrühren."],
 ["Kartoffel-Spinat-Curry mit Tofu",35,"250 g Kartoffeln;120 g Tofu (mit Calcium);100 g Blattspinat;150 g gehackte Tomaten;1 TL Currypulver;50 g Sojajoghurt","Kartoffeln mit Tomaten und Curry 20 Min. garen, Tofu und Spinat zugeben."],
 ["Mediterraner Linsensalat",30,"70 g Berglinsen;1 Stk Paprika;100 g Gurke;100 g Tomaten;1 EL Olivenöl;1 EL Kürbiskerne;80 g Vollkornbrot","Linsen 25 Min. kochen, mit Gemüse und Dressing mischen."],
-["Chili sin Carne",35,"40 g Sojagranulat;130 g Kidneybohnen;60 g Mais;200 g gehackte Tomaten;1 Stk Paprika;60 g Vollkornreis","Granulat in Brühe quellen lassen, anbraten, alles 20 Min. köcheln."]
+["Chili sin Carne",35,"40 g Sojagranulat;130 g Kidneybohnen;60 g Mais;200 g gehackte Tomaten;1 Stk Paprika;60 g Vollkornreis","Granulat in Brühe quellen lassen, anbraten, alles 20 Min. köcheln."],
+["Vegane Schnitzel mit Kartoffel-Gurken-Salat",35,"1 Stk veganes Schnitzel;250 g Kartoffeln;100 g Gurke;80 g Feldsalat;1 EL Rapsöl;1 TL Senf","Kartoffeln kochen, mit Gurke, Senf, Öl und etwas Brühe anmachen. Schnitzel knusprig braten."],
+["Gemüsecurry mit veganen Hühnchenchunks",30,"100 g vegane Hühnchenchunks;150 g Brokkoli;1 Stk Paprika;100 ml Kokosmilch;1 TL Currypaste;70 g Vollkornreis","Chunks anbraten, Gemüse, Paste und Kokosmilch zugeben, 10 Min. köcheln."],
+["Sojabolognese",30,"40 g Sojagranulat;90 g Vollkornspaghetti;200 g passierte Tomaten;1 Stk Karotte;0.5 Stk Zwiebel;1 EL Hefeflocken","Granulat in Brühe quellen lassen, ausdrücken, scharf anbraten, mit Gemüse und Tomaten 15 Min. köcheln."],
+["Tempeh-Wraps mit Krautsalat",25,"100 g Tempeh;2 Stk Vollkornwraps;100 g Rotkohl;1 Stk Karotte;60 g Sojajoghurt (mit Calcium);1 EL Sojasauce","Tempeh in Sojasauce marinieren und braten, mit Gemüse und Joghurt einrollen."],
+["Tofu-Rührpfanne mit Gemüse",20,"180 g Tofu (mit Calcium);150 g Champignons;1 Stk Paprika;50 g Blattspinat;100 g Vollkornbrot;1 Prise Kurkuma","Tofu zerbröseln, mit Kurkuma und Gemüse braten, Brot dazu."],
+["Hirse-Bowl mit Kichererbsen und Tahin",30,"70 g Hirse;130 g Kichererbsen (Dose);150 g Brokkoli;1 Stk Karotte;1 EL Tahin;0.5 Stk Zitrone","Hirse garen, Gemüse dämpfen, mit Tahin-Zitronen-Soße anrichten."]
 ];

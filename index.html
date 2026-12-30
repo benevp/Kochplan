@@ -3,22 +3,24 @@
 <title>Kochplan</title><link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6ee;--fg:#1f2a1c;--a:#6d1f4a;--l:#cbd5bd;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#161c14;--fg:#e8eee0;--a:#f09ac6;--l:#3a4633;color-scheme:dark}}
-body{margin:0 auto;max-width:36rem;padding:1rem;background:var(--bg);color:var(--fg);font:1rem/1.5 'Bricolage Grotesque',system-ui,sans-serif}
-h1,h2{color:var(--a);line-height:1.1}h1{font-size:2.4rem}
-details{border-bottom:1px solid var(--l);padding:.6rem 0}
-summary{cursor:pointer;min-height:2.75rem}summary b{display:block}
-.heute{border-left:.4rem solid var(--a);padding-left:.6rem}
-button,select,input,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--l);border-radius:.4rem;padding:.6rem;margin:.2rem 0;max-width:100%}
-select,textarea,input[type=text],input[type=password]{width:100%;box-sizing:border-box}
-.an{background:var(--a);color:var(--bg)}
+:root{--bg:#fbf9fd;--card:#fff;--fg:#38324a;--a:#6a4fa3;--c0:#ffd9e4;--c1:#ffe6cc;--c2:#fff3bd;--c3:#d8f2d0;--c4:#cdeefa;--c5:#dbe0ff;--c6:#ecdcfa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1a26;--card:#292537;--fg:#eeeaf6;--a:#cdb8ff;--c0:#553543;--c1:#544231;--c2:#4c472c;--c3:#324b33;--c4:#284753;--c5:#353b5e;--c6:#47355a;color-scheme:dark}}
+body{margin:0 auto;max-width:36rem;padding:1.25rem 1rem;background:var(--bg);color:var(--fg);font:1rem/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+h1{font-size:2.2rem;margin:0 0 .5rem;color:var(--a)}h2{font-size:1.15rem;margin:1.8rem 0 .6rem}
+details{background:var(--card);border-radius:1.1rem;padding:.8rem 1rem;margin:.6rem 0}
+[data-d]{background:var(--k)}summary{cursor:pointer}summary b{display:block;font-size:1.15rem;line-height:1.3}
+[data-d] details{padding:.5rem .8rem}.heute{outline:3px solid var(--a)}
+.tags span{display:inline-block;background:var(--card);border-radius:1rem;padding:0 .6rem;margin:.15rem;font-size:.8rem}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:0;border-radius:2rem;padding:.65rem 1rem;margin:.2rem 0;box-shadow:inset 0 0 0 1px #8884}
+select,textarea,input[type=text],input[type=password]{width:100%;box-sizing:border-box}textarea{border-radius:1rem}
+.an{background:var(--a);color:var(--bg)}#p{width:4.5rem}
+.b12{background:var(--c3);padding:.6rem 1rem;border-radius:1rem}
 </style></head><body>
 <h1>Kochplan</h1>
 <label>Portionen <input id="p" type="number" min="1" max="8"></label>
-<main id="m"></main>
+<p class="b12">Täglich Vitamin B12 nehmen. Von Oktober bis März an Vitamin D denken.</p><main id="m"></main>
 <details><summary><b>Ausgewogen bleiben</b></summary>
-<ul><li>Vitamin B12 immer als Präparat nehmen.</li><li>Jodsalz verwenden; Vitamin D (v. a. im Winter) und Algenöl (DHA/EPA) prüfen.</li>
+<ul><li>Vitamin B12 immer als Präparat nehmen.</li><li>Jodsalz verwenden; Vitamin D (v. a. im Winter) und Algenöl-Präparat (DHA/EPA) erwägen.</li>
 <li>Calcium: angereicherte Pflanzendrinks, Calcium-Tofu, Grünkohl.</li><li>Eisen und Zink: Hülsenfrüchte, Vollkorn, Kerne, dazu Vitamin-C-reiches Gemüse.</li>
 <li>Auch im Blick behalten: Protein, Vitamin B2, Vitamin A, Selen.</li><li>Blutwerte ab und zu ärztlich prüfen lassen.</li></ul></details>
 <details><summary><b>Synchronisierung</b></summary>
@@ -51,16 +53,17 @@ async function laden(){
     if(x.t>s.t){s=x;render()}$('status').textContent='Verbunden.'}
   catch{$('status').textContent='Laden fehlgeschlagen. Token prüfen.'}
 }
+const NAEHR=[['Protein',/Tofu|Tempeh|Soja|linsen|bohnen|erbsen|Edamame|chunks|Schnitzel/i],['Eisen',/linsen|bohnen|Spinat|Hirse|Quinoa|Vollkorn/i],['Calcium',/Calcium|Mandeln|Grünkohl|Brokkoli|Tahin|Sesam/i],['Zink',/Vollkorn|Kerne|linsen|Mandeln/i],['Vitamin B2',/Mandeln|Champignons|Brokkoli/i],['Vitamin A',/Karotte|Süßkartoffel|Spinat|Grünkohl|Hokkaido|Paprika|Feldsalat/i],['Omega-3 (ALA)',/Leinöl|Rapsöl|Walnüsse/i],['Selen',/Paranüsse/i],['Jod',/Jodsalz/i],['Vitamin C',/Obst|Paprika|Zitrone|Brokkoli/i]];
 function render(){
   const h=heute(), mo=plus(h,-((new Date(h).getUTCDay()+6)%7));
   const offen=new Set([...document.querySelectorAll('[data-d][open]')].map(e=>e.dataset.d));
   $('p').value=s.portionen;
-  $('m').innerHTML=[...Array(21)].map((_,k)=>{
+  $('m').innerHTML=[...Array(14)].map((_,k)=>{
     const d=plus(mo,k),g=gericht(d,s),done=s.done[d];
     const tag=new Date(d).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
-    return (k%7?'':`<h2>${['Diese Woche','Nächste Woche','Übernächste Woche'][k/7]}</h2>`)+
-    `<details data-d="${d}" class="${d==h?'heute':''}" ${offen.has(d)?'open':''}><summary>${tag}, ${g.min} Min. ${done===true?'✅':done===false?'❌':''}<b>${esc(g.n)}</b></summary>
-    <ul>${einkauf(g,s.portionen).map(z=>`<li>${esc(z)}</li>`).join('')}</ul><p>${g.text}</p>
+    return (k%7?'':`<h2>${['Diese Woche','Nächste Woche'][k/7]}</h2>`)+
+    `<details style="--k:var(--c${k%7})" data-d="${d}" class="${d==h?'heute':''}" ${offen.has(d)?'open':''}><summary>${tag}, ${g.min} Min. ${done===true?'✅':done===false?'❌':''}<b>${esc(g.n)}</b></summary>
+    <ul>${einkauf(g,s.portionen).map(z=>`<li>${esc(z)}</li>`).join('')}</ul><p>${g.text}</p><p class="tags">${NAEHR.filter(x=>x[1].test(g.z)).map(x=>`<span>${x[0]}</span>`).join('')}</p>
     <button data-a="1" class="${done===true?'an':''}">Gekocht</button> <button data-a="0" class="${done===false?'an':''}">Nicht gekocht</button>
     <select aria-label="Gericht tauschen">${R.map((r,i)=>`<option value="${i}" ${i==g.i?'selected':''}>${r[0]}</option>`).join('')}</select>
     <details><summary>Abändern (Mengen pro Portion)</summary><input type="text" value="${esc(g.n)}"><textarea rows="7">${esc(g.z)}</textarea>
@@ -74,4 +77,5 @@ $('m').onchange=e=>{if(e.target.tagName!='SELECT')return;const d=e.target.closes
 $('p').onchange=e=>{s.portionen=+e.target.value||2;save()};
 $('tok').onchange=async e=>{try{localStorage.tok=e.target.value.trim()}catch{}e.target.value='';await laden()};
 render();laden();
+document.onvisibilitychange=()=>{if(!document.hidden){render();laden()}};
 </script></body></html>

@@ -5,8 +5,9 @@ export const heute = () => new Date().toLocaleDateString('sv-SE',{timeZone:'Euro
 export const plus = (iso,n) => new Date(Date.parse(iso)+n*864e5).toISOString().slice(0,10);
 // wechselndes Gemüse je Woche
 const V={Brokkoli:['Brokkoli','Blumenkohl','Zucchini'],Paprika:['Paprika','Zucchini'],Blattspinat:['Blattspinat','Mangold'],Karotte:['Karotte','Pastinake'],Rotkohl:['Rotkohl','Weißkohl'],Hokkaido:['Hokkaido','Süßkartoffel']};
+export const AUS=new Set(R.flatMap((r,i)=>/suppe|eintopf|minestrone|ramen|gulasch|chili sin/i.test(r[0])?[i]:[]));
 export function gericht(iso,s){
-  const tag=Math.floor(Date.parse(iso)/864e5), nein=s.nein||{};
+  const tag=Math.floor(Date.parse(iso)/864e5), nein={...s.nein};AUS.forEach(x=>nein[x]=true);
   let i=s.swap?.[iso];
   if(i===undefined||nein[i]){ i=tag%R.length; for(let k=0;nein[i]&&k<R.length;k++) i=(i+11)%R.length; }
   const [n,min,z,text]=R[i], e=s.edit?.[iso];

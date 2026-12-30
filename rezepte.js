@@ -419,5 +419,101 @@ export default [
 30,
 "130 g weiße Bohnen;150 g Zucchini;200 g gehackte Tomaten;100 g Vollkornbrot;50 ml Hafersahne;30 g Streukäse (vegan)",
 "20 Min. bei 200 °C backen. Mit Hafersahne verfeinern. Mit veganem Streukäse bestreuen oder überbacken."
+],
+[
+"Chana Masala",
+35,
+"150 g Kichererbsen;200 g gehackte Tomaten;0.5 Stk Zwiebel;1 TL Garam Masala;70 g Vollkornreis",
+"Gewürze anrösten, alles 20 Min. einkochen."
+],
+[
+"Aloo Gobi mit Tofu",
+35,
+"200 g Blumenkohl;200 g Kartoffeln;150 g Tofu (mit Calcium);1 TL Kurkuma;80 g Sojajoghurt",
+"Gemüse mit Gewürzen braten und garen."
+],
+[
+"Tofu Tikka Masala",
+35,
+"180 g Tofu (mit Calcium);200 g passierte Tomaten;100 ml Hafersahne;1 TL Garam Masala;70 g Vollkornreis",
+"Tofu anbraten, in der Soße ziehen lassen."
+],
+[
+"Gemüse-Biryani",
+45,
+"80 g Basmatireis;100 g Erbsen;1 Stk Karotte;100 g Kichererbsen;1 TL Biryanigewürz",
+"Reis und Gemüse gemeinsam dämpfen."
+],
+[
+"Mujaddara",
+40,
+"60 g braune Linsen;60 g Bulgur;1 Stk Zwiebel;80 g Sojajoghurt;100 g Gurke",
+"Linsen und Bulgur garen, Röstzwiebeln darüber."
+],
+[
+"Fattoush mit Kichererbsen",
+20,
+"130 g Kichererbsen;100 g Gurke;100 g Tomaten;1 Stk Vollkornpita;1 EL Olivenöl;1 TL Sumach",
+"Pita rösten, alles mischen."
+],
+[
+"Arabische Linsen-Kofta",
+40,
+"60 g braune Linsen;30 g Bulgur;60 g Hummus;100 g Tomaten;1 Stk Vollkornpita",
+"Masse formen und backen."
+],
+[
+"Sabich-Pita",
+30,
+"1 Stk Vollkornpita;150 g Aubergine;130 g Kichererbsen;100 g Gurke;1 EL Tahin",
+"Aubergine braten, Pita füllen."
+],
+[
+"Pad Thai mit Tofu",
+30,
+"80 g Reisbandnudeln;150 g Tofu (mit Calcium);1 Stk Karotte;2 EL Sojasauce;1 EL Erdnussmus;0.5 Stk Limette",
+"Nudeln mit Soße und Tofu schwenken."
+],
+[
+"Thai Green Curry",
+30,
+"150 g Tofu (mit Calcium);150 g Zucchini;1 Stk Paprika;100 ml Kokosmilch;2 TL Currypaste;70 g Vollkornreis",
+"Kurz köcheln."
+],
+[
+"Nasi Goreng",
+25,
+"70 g Vollkornreis;100 g Tempeh;100 g Erbsen;1 Stk Karotte;2 EL Sojasauce",
+"Gekochten Reis scharf braten."
+],
+[
+"Vietnamesische Reisnudel-Bowl",
+30,
+"80 g Reisnudeln;150 g Tofu (mit Calcium);100 g Gurke;1 Stk Karotte;0.5 Stk Limette",
+"Mit Limetten-Soja-Dressing anrichten."
+],
+[
+"Gemüse-Enchiladas",
+45,
+"3 Stk Maistortillas;130 g schwarze Bohnen;60 g Mais;200 g passierte Tomaten;30 g Streukäse (vegan)",
+"Füllen, rollen, 20 Min. überbacken."
+],
+[
+"Quesadillas mit Bohnen",
+20,
+"2 Stk Vollkornwraps;130 g Kidneybohnen;60 g Mais;1 Stk Paprika;30 g Streukäse (vegan)",
+"Füllen und knusprig braten."
+],
+[
+"Fajitas mit Chunks",
+25,
+"100 g vegane Hühnchenchunks;3 Stk Maistortillas;1 Stk Paprika;0.5 Stk Zwiebel;0.5 Stk Avocado",
+"Scharf anbraten, in Tortillas füllen."
+],
+[
+"Loaded Nachos",
+25,
+"60 g Tortillachips;130 g schwarze Bohnen;100 g Tomaten;0.5 Stk Avocado;30 g Streukäse (vegan)",
+"Belegen und kurz überbacken."
 ]
 ];

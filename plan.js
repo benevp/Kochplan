@@ -8,7 +8,7 @@ const V={Brokkoli:['Brokkoli','Blumenkohl','Zucchini'],Paprika:['Paprika','Zucch
 export function gericht(iso,s){
   const tag=Math.floor(Date.parse(iso)/864e5), nein=s.nein||{};
   let i=s.swap?.[iso];
-  if(i===undefined||nein[i]){ i=tag%R.length; for(let k=0;nein[i]&&k<R.length;k++) i=(i+7)%R.length; }
+  if(i===undefined||nein[i]){ i=tag%R.length; for(let k=0;nein[i]&&k<R.length;k++) i=(i+11)%R.length; }
   const [n,min,z,text]=R[i], e=s.edit?.[iso];
   const w=t=>t.replace(/Brokkoli|Paprika(?!pulver)|Blattspinat|Karotte|Rotkohl|Hokkaido/g,m=>V[m][(Math.floor(tag/7)+i)%V[m].length]);
   return {i,min,text:w(text),n:e?.n||w(n),z:e?.z||w(z+';'+BASIS).split(';').join('\n')};

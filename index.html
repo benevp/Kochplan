@@ -1,11 +1,11 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kochplan</title><link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f7f0;--card:#fff;--fg:#24352a;--a:#3f7d55;--s:#dcecdc;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#142019;--card:#1e2e24;--fg:#e4f0e6;--a:#93cfa5;--s:#2b4233;color-scheme:dark}}
-body{margin:0 auto;max-width:36rem;padding:1.25rem 1rem;background:var(--bg);color:var(--fg);font:1rem/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+body{margin:0 auto;max-width:36rem;padding:1.25rem 1rem;background:var(--bg);color:var(--fg);font:1rem/1.55 Inter,system-ui,sans-serif}
 h1{font-size:2.2rem;margin:0 0 .5rem;color:var(--a)}h2{font-size:1.15rem;margin:1.8rem 0 .6rem}
 details{background:var(--card);border-radius:1.1rem;padding:.8rem 1rem;margin:.6rem 0}
 [data-d]{background:var(--card)}summary{cursor:pointer}summary b{display:block;font-size:1.15rem;line-height:1.3}
@@ -16,6 +16,14 @@ button,select,input,textarea{font:inherit;color:inherit;background:var(--card);b
 select,textarea,input[type=text],input[type=password]{width:100%;box-sizing:border-box}textarea{border-radius:1rem}
 .an{background:var(--a);color:var(--bg)}#p{width:4.5rem}
 .b12{background:var(--s);padding:.6rem 1rem;border-radius:1rem}
+h1,h2,[data-d]>summary b{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+details{box-shadow:0 8px 24px #0f2a1a1a}
+[data-d]{padding:0 1.1rem 1rem;border-radius:1.4rem;margin:1.1rem 0;overflow:hidden}
+[data-d]>summary{list-style:none}[data-d]>summary::-webkit-details-marker{display:none}
+[data-d]>summary img{display:block;width:calc(100% + 2.2rem);max-width:none;height:14rem;margin:0 -1.1rem .8rem;border-radius:0}
+[data-d]>summary small{text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;color:var(--a);font-weight:600}
+[data-d]>summary b{font-size:1.45rem;margin-top:.2rem}
+button{font-weight:600}
 </style></head><body>
 <h1>🌿 Kochplan</h1>
 <label>🍽️ Portionen <input id="p" type="number" min="1" max="8"></label>
@@ -56,9 +64,9 @@ async function laden(){
   catch{$('status').textContent='Laden fehlgeschlagen. Token prüfen.'}
 }
 const NAEHR=[['Protein',/Tofu|Tempeh|Soja|linsen|bohnen|erbsen|Edamame|chunks|Schnitzel/i],['Eisen',/linsen|bohnen|Spinat|Hirse|Quinoa|Vollkorn/i],['Calcium',/Calcium|Mandeln|Grünkohl|Brokkoli|Tahin|Sesam/i],['Zink',/Vollkorn|Kerne|linsen|Mandeln/i],['Vitamin B2',/Mandeln|Champignons|Brokkoli/i],['Vitamin A',/Karotte|Süßkartoffel|Spinat|Grünkohl|Hokkaido|Paprika|Feldsalat/i],['Omega-3 (ALA)',/Leinöl|Rapsöl|Walnüsse/i],['Selen',/Paranüsse/i],['Jod',/Jodsalz/i],['Vitamin C',/Obst|Paprika|Zitrone|Brokkoli/i]];
-const ICON=[[/suppe|eintopf|Minestrone/i,'🍲'],[/curry|Dal|Frikassee|Geschnetz/i,'🍛'],[/Pasta|Nudel|bolognese/i,'🍝'],[/Taco|Wrap|Flamm/i,'🌮'],[/salat|Bowl/i,'🥗'],[/Schnitzel/,'🥔']];
+const ICON=[[/suppe|eintopf|Minestrone/i,'🍲'],[/curry|Dal|Gulasch|Ragout|Frikassee|Geschnetz/i,'🍛'],[/Pizza|Quiche/,'🍕'],[/Pasta|Lasagne|Ramen|Udon|Gnocchi|Nudel|bolognese/i,'🍝'],[/Taco|Wrap|Flamm/i,'🌮'],[/salat|Bowl/i,'🥗'],[/Schnitzel/,'🥔']];
 // Fotos aus Wikimedia Commons
-const Q=['lentil dal','shakshuka','tofu broccoli','black bean tacos','pumpkin soup','spaghetti bolognese','peanut noodles','quinoa bowl vegetables','bean kale stew','tempeh rice bowl','mushroom risotto','potato spinach curry','lentil salad','chili sin carne','schnitzel potato salad','vegetable curry rice','spaghetti bolognese','tempeh wrap','tofu scramble','chickpea bowl','mushroom pasta','potato leek soup','mushroom cream sauce rice','cauliflower curry','stuffed peppers','gnocchi vegetables','tofu buddha bowl','shepherds pie','fricassee rice','couscous salad','flammkuchen','minestrone'];
+const Q=['lentil dal','shakshuka','tofu broccoli','black bean tacos','pumpkin soup','spaghetti bolognese','peanut noodles','quinoa bowl vegetables','bean kale stew','tempeh rice bowl','mushroom risotto','potato spinach curry','lentil salad','chili sin carne','schnitzel potato salad','vegetable curry rice','spaghetti bolognese','tempeh wrap','tofu scramble','chickpea bowl','mushroom pasta','potato leek soup','mushroom cream sauce rice','cauliflower curry','stuffed peppers','gnocchi vegetables','tofu buddha bowl','shepherds pie','fricassee rice','couscous salad','flammkuchen','minestrone',"spinach gnocchi","yellow lentil curry","broccoli soup","burrito bowl","pumpkin pasta","tofu gyros","mushroom stroganoff","falafel plate","potato gratin","vegetable ramen","zucchini risotto","peanut stew","kale pasta","baked potato beans","schnitzel mushroom sauce","lentil soup","pasta primavera","tempeh stir fry","cauliflower soup","vegan pizza","chickpea spinach curry","lasagne","summer rolls","bulgur vegetables","chicken wrap vegetables","bean goulash","pesto pasta","savoy cabbage stew","teriyaki tofu","polenta mushrooms","pasta salad","vegetable quiche","chickpea rice pilaf","celeriac schnitzel","udon noodles","tomato soup","savory pancakes spinach","baked beans tomato"];
 const fotos={};
 async function foto(el){
   const i=+el.dataset.i;
@@ -77,14 +85,14 @@ function render(){
     const d=plus(h,k),g=gericht(d,s),done=s.done[d];
     const tag=new Date(d).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
     return (k==0?'<h2>📅 Diese Woche</h2>':k==7-wt?'<h2>📅 Nächste Woche</h2>':'')+
-    `<details data-d="${d}" class="${d==h?'heute':''}" ${offen.has(d)?'open':''}><summary>${tag}, ${g.min} Min. ${done===true?'✅':done===false?'❌':''}<b>${(ICON.find(x=>x[0].test(g.n))||[0,'🥘'])[1]} ${esc(g.n)}</b></summary>
-    <figure data-i="${g.i}" style="margin:.5rem 0"><img alt="Symbolbild zu ${esc(g.n)}"><small><a target="_blank">Symbolbild: Wikimedia Commons</a></small> <button data-a="b">🖼️ Anderes Bild</button></figure>
+    `<details data-d="${d}" data-i="${g.i}" class="${d==h?'heute':''}" ${offen.has(d)?'open':''}><summary><img alt="Symbolbild zu ${esc(g.n)}"><small>${tag} · ⏱ ${g.min} Min. ${done===true?'✅':done===false?'❌':''}</small><b>${(ICON.find(x=>x[0].test(g.n))||[0,'🥘'])[1]} ${esc(g.n)}</b></summary>
+    <p><small><a target="_blank">Symbolbild: Wikimedia Commons</a></small> <button data-a="b">🖼️ Anderes Bild</button></p>
     <ul>${einkauf(g,s.portionen).map(z=>`<li>${esc(z)}</li>`).join('')}</ul><p>${g.text}</p><p class="tags">${NAEHR.filter(x=>x[1].test(g.z)).map(x=>`<span>${x[0]}</span>`).join('')}</p>
     <button data-a="g" class="${s.gut[g.i]?'an':''}">👍 Mag ich</button> <button data-a="n">👎 Nie wieder</button><br><button data-a="1" class="${done===true?'an':''}">Gekocht</button> <button data-a="0" class="${done===false?'an':''}">Nicht gekocht</button>
     <select aria-label="Gericht tauschen">${R.map((r,i)=>`<option value="${i}" ${i==g.i?'selected':''}>${r[0]}</option>`).join('')}</select>
     <details><summary>Abändern (Mengen pro Portion)</summary><input type="text" value="${esc(g.n)}"><textarea rows="7">${esc(g.z)}</textarea>
     <button data-a="e">Änderung speichern</button> <button data-a="r">Original</button></details></details>`}).join('');
-  document.querySelectorAll('figure').forEach(foto);
+  document.querySelectorAll('[data-d]').forEach(foto);
   $('raus').innerHTML=Object.keys(s.nein).map(i=>`<button data-i="${i}">↩️ ${R[i][0]}</button>`).join('')||'Nichts aussortiert.';
 }
 $('raus').onclick=e=>{const i=e.target.dataset.i;if(i){delete s.nein[i];save()}};

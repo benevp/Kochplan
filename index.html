@@ -3,34 +3,36 @@
 <title>Kochplan</title><link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf9fd;--card:#fff;--fg:#38324a;--a:#6a4fa3;--c0:#ffd9e4;--c1:#ffe6cc;--c2:#fff3bd;--c3:#d8f2d0;--c4:#cdeefa;--c5:#dbe0ff;--c6:#ecdcfa;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#1d1a26;--card:#292537;--fg:#eeeaf6;--a:#cdb8ff;--c0:#553543;--c1:#544231;--c2:#4c472c;--c3:#324b33;--c4:#284753;--c5:#353b5e;--c6:#47355a;color-scheme:dark}}
+:root{--bg:#f2f7f0;--card:#fff;--fg:#24352a;--a:#3f7d55;--s:#dcecdc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#142019;--card:#1e2e24;--fg:#e4f0e6;--a:#93cfa5;--s:#2b4233;color-scheme:dark}}
 body{margin:0 auto;max-width:36rem;padding:1.25rem 1rem;background:var(--bg);color:var(--fg);font:1rem/1.55 'Bricolage Grotesque',system-ui,sans-serif}
 h1{font-size:2.2rem;margin:0 0 .5rem;color:var(--a)}h2{font-size:1.15rem;margin:1.8rem 0 .6rem}
 details{background:var(--card);border-radius:1.1rem;padding:.8rem 1rem;margin:.6rem 0}
-[data-d]{background:var(--k)}summary{cursor:pointer}summary b{display:block;font-size:1.15rem;line-height:1.3}
+[data-d]{background:var(--card)}summary{cursor:pointer}summary b{display:block;font-size:1.15rem;line-height:1.3}
 [data-d] details{padding:.5rem .8rem}.heute{outline:3px solid var(--a)}
-.tags span{display:inline-block;background:var(--card);border-radius:1rem;padding:0 .6rem;margin:.15rem;font-size:.8rem}
+img{width:100%;height:10rem;object-fit:cover;border-radius:.8rem;background:var(--s)}small a{color:inherit}
+.tags span{display:inline-block;background:var(--s);border-radius:1rem;padding:0 .6rem;margin:.15rem;font-size:.8rem}
 button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:0;border-radius:2rem;padding:.65rem 1rem;margin:.2rem 0;box-shadow:inset 0 0 0 1px #8884}
 select,textarea,input[type=text],input[type=password]{width:100%;box-sizing:border-box}textarea{border-radius:1rem}
 .an{background:var(--a);color:var(--bg)}#p{width:4.5rem}
-.b12{background:var(--c3);padding:.6rem 1rem;border-radius:1rem}
+.b12{background:var(--s);padding:.6rem 1rem;border-radius:1rem}
 </style></head><body>
-<h1>Kochplan</h1>
-<label>Portionen <input id="p" type="number" min="1" max="8"></label>
-<p class="b12">Täglich Vitamin B12 nehmen. Von Oktober bis März an Vitamin D denken.</p><main id="m"></main>
-<details><summary><b>Ausgewogen bleiben</b></summary>
+<h1>🌿 Kochplan</h1>
+<label>🍽️ Portionen <input id="p" type="number" min="1" max="8"></label>
+<p class="b12">💊 Täglich Vitamin B12 nehmen. Von Oktober bis März an Vitamin D denken.</p><main id="m"></main>
+<details><summary><b>👎 Aussortiert</b></summary><div id="raus"></div></details>
+<details><summary><b>🥗 Ausgewogen bleiben</b></summary>
 <ul><li>Vitamin B12 immer als Präparat nehmen.</li><li>Jodsalz verwenden; Vitamin D (v. a. im Winter) und Algenöl-Präparat (DHA/EPA) erwägen.</li>
 <li>Calcium: angereicherte Pflanzendrinks, Calcium-Tofu, Grünkohl.</li><li>Eisen und Zink: Hülsenfrüchte, Vollkorn, Kerne, dazu Vitamin-C-reiches Gemüse.</li>
 <li>Auch im Blick behalten: Protein, Vitamin B2, Vitamin A, Selen.</li><li>Blutwerte ab und zu ärztlich prüfen lassen.</li></ul></details>
-<details><summary><b>Synchronisierung</b></summary>
+<details><summary><b>🔄 Synchronisierung</b></summary>
 <p id="status">Ohne Token bleiben Änderungen nur auf diesem Gerät.</p>
 <input id="tok" type="password" placeholder="GitHub-Token"></details>
 <script type="module">
 import R from './rezepte.js';
 import {heute,plus,gericht,einkauf} from './plan.js';
 const $=id=>document.getElementById(id), esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let s={t:0,portionen:2,swap:{},edit:{},done:{}};
+let s={t:0,nein:{},gut:{},bild:{},portionen:2,swap:{},edit:{},done:{}};
 try{s=JSON.parse(localStorage.k)||s}catch{}
 const api=`https://api.github.com/repos/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}/contents/state.json`;
 const tok=()=>{try{return localStorage.tok}catch{return ''}};
@@ -54,23 +56,43 @@ async function laden(){
   catch{$('status').textContent='Laden fehlgeschlagen. Token prüfen.'}
 }
 const NAEHR=[['Protein',/Tofu|Tempeh|Soja|linsen|bohnen|erbsen|Edamame|chunks|Schnitzel/i],['Eisen',/linsen|bohnen|Spinat|Hirse|Quinoa|Vollkorn/i],['Calcium',/Calcium|Mandeln|Grünkohl|Brokkoli|Tahin|Sesam/i],['Zink',/Vollkorn|Kerne|linsen|Mandeln/i],['Vitamin B2',/Mandeln|Champignons|Brokkoli/i],['Vitamin A',/Karotte|Süßkartoffel|Spinat|Grünkohl|Hokkaido|Paprika|Feldsalat/i],['Omega-3 (ALA)',/Leinöl|Rapsöl|Walnüsse/i],['Selen',/Paranüsse/i],['Jod',/Jodsalz/i],['Vitamin C',/Obst|Paprika|Zitrone|Brokkoli/i]];
+const ICON=[[/suppe|eintopf|Minestrone/i,'🍲'],[/curry|Dal|Frikassee|Geschnetz/i,'🍛'],[/Pasta|Nudel|bolognese/i,'🍝'],[/Taco|Wrap|Flamm/i,'🌮'],[/salat|Bowl/i,'🥗'],[/Schnitzel/,'🥔']];
+// Fotos aus Wikimedia Commons
+const Q=['lentil dal','shakshuka','tofu broccoli','black bean tacos','pumpkin soup','spaghetti bolognese','peanut noodles','quinoa bowl vegetables','bean kale stew','tempeh rice bowl','mushroom risotto','potato spinach curry','lentil salad','chili sin carne','schnitzel potato salad','vegetable curry rice','spaghetti bolognese','tempeh wrap','tofu scramble','chickpea bowl','mushroom pasta','potato leek soup','mushroom cream sauce rice','cauliflower curry','stuffed peppers','gnocchi vegetables','tofu buddha bowl','shepherds pie','fricassee rice','couscous salad','flammkuchen','minestrone'];
+const fotos={};
+async function foto(el){
+  const i=+el.dataset.i;
+  try{
+    fotos[i]??=fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=600&gsrsearch='+encodeURIComponent('filetype:bitmap '+Q[i])).then(r=>r.json()).then(j=>Object.values(j.query.pages).sort((a,b)=>a.index-b.index).map(p=>p.imageinfo[0]));
+    const l=await fotos[i], f=l[(s.bild?.[i]||0)%l.length];
+    el.querySelector('img').src=f.thumburl; el.querySelector('a').href=f.descriptionurl;
+  }catch{delete fotos[i];el.querySelector('img').hidden=true}
+}
 function render(){
-  const h=heute(), mo=plus(h,-((new Date(h).getUTCDay()+6)%7));
+  s.nein||={};s.gut||={};s.bild||={};
+  const h=heute(), wt=(new Date(h).getUTCDay()+6)%7;
   const offen=new Set([...document.querySelectorAll('[data-d][open]')].map(e=>e.dataset.d));
   $('p').value=s.portionen;
-  $('m').innerHTML=[...Array(14)].map((_,k)=>{
-    const d=plus(mo,k),g=gericht(d,s),done=s.done[d];
+  $('m').innerHTML=[...Array(14-wt)].map((_,k)=>{
+    const d=plus(h,k),g=gericht(d,s),done=s.done[d];
     const tag=new Date(d).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});
-    return (k%7?'':`<h2>${['Diese Woche','Nächste Woche'][k/7]}</h2>`)+
-    `<details style="--k:var(--c${k%7})" data-d="${d}" class="${d==h?'heute':''}" ${offen.has(d)?'open':''}><summary>${tag}, ${g.min} Min. ${done===true?'✅':done===false?'❌':''}<b>${esc(g.n)}</b></summary>
+    return (k==0?'<h2>📅 Diese Woche</h2>':k==7-wt?'<h2>📅 Nächste Woche</h2>':'')+
+    `<details data-d="${d}" class="${d==h?'heute':''}" ${offen.has(d)?'open':''}><summary>${tag}, ${g.min} Min. ${done===true?'✅':done===false?'❌':''}<b>${(ICON.find(x=>x[0].test(g.n))||[0,'🥘'])[1]} ${esc(g.n)}</b></summary>
+    <figure data-i="${g.i}" style="margin:.5rem 0"><img alt="Symbolbild zu ${esc(g.n)}"><small><a target="_blank">Symbolbild: Wikimedia Commons</a></small> <button data-a="b">🖼️ Anderes Bild</button></figure>
     <ul>${einkauf(g,s.portionen).map(z=>`<li>${esc(z)}</li>`).join('')}</ul><p>${g.text}</p><p class="tags">${NAEHR.filter(x=>x[1].test(g.z)).map(x=>`<span>${x[0]}</span>`).join('')}</p>
-    <button data-a="1" class="${done===true?'an':''}">Gekocht</button> <button data-a="0" class="${done===false?'an':''}">Nicht gekocht</button>
+    <button data-a="g" class="${s.gut[g.i]?'an':''}">👍 Mag ich</button> <button data-a="n">👎 Nie wieder</button><br><button data-a="1" class="${done===true?'an':''}">Gekocht</button> <button data-a="0" class="${done===false?'an':''}">Nicht gekocht</button>
     <select aria-label="Gericht tauschen">${R.map((r,i)=>`<option value="${i}" ${i==g.i?'selected':''}>${r[0]}</option>`).join('')}</select>
     <details><summary>Abändern (Mengen pro Portion)</summary><input type="text" value="${esc(g.n)}"><textarea rows="7">${esc(g.z)}</textarea>
     <button data-a="e">Änderung speichern</button> <button data-a="r">Original</button></details></details>`}).join('');
+  document.querySelectorAll('figure').forEach(foto);
+  $('raus').innerHTML=Object.keys(s.nein).map(i=>`<button data-i="${i}">↩️ ${R[i][0]}</button>`).join('')||'Nichts aussortiert.';
 }
+$('raus').onclick=e=>{const i=e.target.dataset.i;if(i){delete s.nein[i];save()}};
 $('m').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const box=e.target.closest('[data-d]'),d=box.dataset.d;
   if(a=='e')s.edit[d]={n:box.querySelector('input').value,z:box.querySelector('textarea').value};
+  else if(a=='g'||a=='n'||a=='b'){const i=gericht(d,s).i;
+    if(a=='g')s.gut[i]=!s.gut[i]; else if(a=='b')s.bild[i]=(s.bild[i]||0)+1;
+    else{s.nein[i]=true;delete s.gut[i];delete s.swap[d];delete s.edit[d]}}
   else if(a=='r')delete s.edit[d]; else s.done[d]=a=='1';
   save()};
 $('m').onchange=e=>{if(e.target.tagName!='SELECT')return;const d=e.target.closest('[data-d]').dataset.d;s.swap[d]=+e.target.value;delete s.edit[d];save()};

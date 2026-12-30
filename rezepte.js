@@ -19,5 +19,17 @@ export default [
 ["Sojabolognese",30,"40 g Sojagranulat;90 g Vollkornspaghetti;200 g passierte Tomaten;1 Stk Karotte;0.5 Stk Zwiebel;1 EL Hefeflocken","Granulat in Brühe quellen lassen, ausdrücken, scharf anbraten, mit Gemüse und Tomaten 15 Min. köcheln."],
 ["Tempeh-Wraps mit Krautsalat",25,"100 g Tempeh;2 Stk Vollkornwraps;100 g Rotkohl;1 Stk Karotte;60 g Sojajoghurt (mit Calcium);1 EL Sojasauce","Tempeh in Sojasauce marinieren und braten, mit Gemüse und Joghurt einrollen."],
 ["Tofu-Rührpfanne mit Gemüse",20,"180 g Tofu (mit Calcium);150 g Champignons;1 Stk Paprika;50 g Blattspinat;100 g Vollkornbrot;1 Prise Kurkuma","Tofu zerbröseln, mit Kurkuma und Gemüse braten, Brot dazu."],
-["Hirse-Bowl mit Kichererbsen und Tahin",30,"70 g Hirse;130 g Kichererbsen (Dose);150 g Brokkoli;1 Stk Karotte;1 EL Tahin;0.5 Stk Zitrone","Hirse garen, Gemüse dämpfen, mit Tahin-Zitronen-Soße anrichten."]
+["Hirse-Bowl mit Kichererbsen und Tahin",30,"70 g Hirse;130 g Kichererbsen (Dose);150 g Brokkoli;1 Stk Karotte;1 EL Tahin;0.5 Stk Zitrone","Hirse garen, Gemüse dämpfen, mit Tahin-Zitronen-Soße anrichten."],
+["Cremige Pilz-Pasta", 25, "90 g Vollkornnudeln;150 g Champignons;100 ml Hafersahne;100 g weiße Bohnen;50 g Blattspinat;1 EL Hefeflocken", "Pilze anbraten, Sahne, Bohnen und Spinat zugeben, mit Nudeln mischen."],
+["Kartoffel-Lauch-Suppe", 35, "250 g Kartoffeln;150 g Lauch;100 ml Hafersahne;100 g weiße Bohnen;80 g Vollkornbrot", "Gemüse in Brühe 20 Min. kochen, mit Sahne und Bohnen pürieren."],
+["Chunks-Geschnetzeltes", 25, "100 g vegane Hühnchenchunks;150 g Champignons;100 ml Hafersahne;0.5 Stk Zwiebel;70 g Vollkornreis", "Chunks, Zwiebel und Pilze braten, mit Sahne ablöschen."],
+["Blumenkohl-Kichererbsen-Curry", 30, "200 g Blumenkohl;130 g Kichererbsen;100 ml Kokosmilch;1 TL Currypaste;70 g Vollkornreis", "Alles 15 Min. köcheln, mit Reis servieren."],
+["Gefüllte Paprika", 45, "2 Stk Paprika;40 g Sojagranulat;50 g Vollkornreis;150 g passierte Tomaten;50 ml Hafersahne", "Paprika mit Granulat und Reis füllen, in Soße 30 Min. bei 200 °C backen."],
+["Gnocchi-Gemüsepfanne", 25, "200 g Gnocchi;150 g Zucchini;100 g Tomaten;100 g weiße Bohnen;50 ml Hafersahne", "Gnocchi goldbraun braten, Gemüse, Bohnen und Sahne dazu."],
+["Buddha-Bowl mit Tofu", 30, "150 g Tofu (mit Calcium);70 g Quinoa;100 g Edamame;1 Stk Karotte;100 g Rotkohl;1 EL Erdnussmus", "Tofu braten, alles mit Erdnusssoße anrichten."],
+["Linsen-Shepherd's-Pie", 50, "60 g braune Linsen;250 g Kartoffeln;1 Stk Karotte;100 g Erbsen;50 ml Hafersahne", "Linsenragout kochen, Püree darüber, 20 Min. überbacken."],
+["Bunte Gemüse-Frikassee", 30, "50 g Sojaschnetzel;100 g Erbsen;1 Stk Karotte;100 g Champignons;100 ml Hafersahne;70 g Vollkornreis", "Schnetzel quellen lassen, anbraten, mit Gemüse in Sahne garen."],
+["Couscous-Salat mit Kichererbsen", 20, "70 g Vollkorncouscous;130 g Kichererbsen;100 g Gurke;100 g Tomaten;1 EL Olivenöl;0.5 Stk Zitrone", "Couscous quellen lassen, alles mischen."],
+["Flammkuchen mit Räuchertofu", 30, "1 Stk Flammkuchenteig;100 g Räuchertofu;80 ml Hafersahne;0.5 Stk Zwiebel;80 g Feldsalat", "Teig mit Sahne bestreichen, belegen, bei 220 °C 12 Min. backen."],
+["Minestrone mit weißen Bohnen", 35, "60 g Vollkornnudeln;130 g weiße Bohnen;150 g gehackte Tomaten;1 Stk Karotte;150 g Zucchini", "Gemüse in Brühe kochen, Nudeln und Bohnen zum Schluss."]
 ];
